@@ -445,8 +445,6 @@
       <div class="page-title">Altro</div>
       <div class="card menu">
         <button data-sub="subInd"><span class="ic">📊</span><span class="tx"><b>Indicatori</b><small>Paura/Avidità · countdown halving</small></span><span class="ar">›</span></button>
-        <button data-sub="subMov"><span class="ic">🧾</span><span class="tx"><b>Storico movimenti</b><small>quote e acquisti del fondo</small></span><span class="ar">›</span></button>
-        <button data-sub="subReq"><span class="ic">💬</span><span class="tx"><b>Compra o vendi quote</b><small>richiesta a Enzo via WhatsApp</small></span><span class="ar">›</span></button>
         <button data-sub="subCard"><span class="ic">🖼️</span><span class="tx"><b>Card da condividere</b><small>immagine riepilogo per il gruppo</small></span><span class="ar">›</span></button>
         <button id="a2hsBtn"><span class="ic">📱</span><span class="tx"><b>Salva l'app in Home</b><small>si apre a tutto schermo</small></span><span class="ar">›</span></button>
       </div>
@@ -473,31 +471,6 @@
       </div>
     </div>
 
-    <div class="sub" id="subMov" hidden>
-      <button class="back">‹ Altro</button>
-      <div class="page-title">Storico movimenti</div>
-      <div class="card"><div class="tl" id="timeline"></div></div>
-    </div>
-
-    <div class="sub" id="subReq" hidden>
-      <button class="back">‹ Altro</button>
-      <div class="page-title">Compra o vendi quote</div>
-      <div class="card">
-        <div class="seg" id="reqType">
-          <button class="active" data-t="compra">Voglio comprare</button>
-          <button data-t="vendi">Voglio vendere</button>
-        </div>
-        <label class="field"><span>Il tuo nome</span><input class="in" id="reqName" placeholder="es. Mario O." autocomplete="off"></label>
-        <div class="row2">
-          <label class="field"><span>Importo in €</span><input class="in" id="reqEuro" inputmode="decimal" placeholder="es. 200" autocomplete="off"></label>
-          <label class="field"><span>Oppure quote</span><input class="in" id="reqQuote" inputmode="decimal" placeholder="es. 70" autocomplete="off"></label>
-        </div>
-        <div class="hint" id="reqHint" style="margin-bottom:12px"></div>
-        <button class="btn primary" id="reqSend">Invia richiesta su WhatsApp</button>
-        <p class="hint" style="margin-top:10px">Si apre WhatsApp con il messaggio già scritto: scegli Enzo e invia. L'operazione la esegue Enzo al valore quota del momento.</p>
-      </div>
-    </div>
-
     <div class="sub" id="subCard" hidden>
       <button class="back">‹ Altro</button>
       <div class="page-title">Card da condividere</div>
@@ -514,7 +487,7 @@
   <footer>
     Prezzi live da CoinGecko · dati del fondo aggiornati da Enzo<br>
     Fondo condiviso tra amici — non è consulenza finanziaria<br>
-    <span style="opacity:.7">versione 2.13 · 4 dicembre 2026</span>
+    <span style="opacity:.7">versione 2.14 · 4 dicembre 2026</span>
   </footer>
 </div>
 
@@ -572,7 +545,7 @@ const PARTICIPANTS = [
   ["Graziano M.", 1],
 ];
 
-/* storico movimenti: il più recente in alto */
+/* storico movimenti (sezione tolta dall'app il 4/12/2026, dati conservati qui): il più recente in alto */
 const MOVIMENTI = [
   { data:"4 dicembre 2026", righe:[
     "Vincenzo M. compra <b>10.000 quote</b> (12.855 → 22.855)",
@@ -1406,37 +1379,6 @@ function chartLeave(){ $("tip").hidden = true; drawChart(); }
 ["mouseleave","touchend"].forEach(e=>$("chartWrap").addEventListener(e, chartLeave));
 window.addEventListener("resize", ()=>drawChart());
 
-/* ---------- storico movimenti ---------- */
-$("timeline").innerHTML = MOVIMENTI.map(m=>`<div class="tl-item"><div class="d">${m.data}</div><ul>${m.righe.map(r=>"<li>"+r+"</li>").join("")}</ul></div>`).join("");
-
-/* ---------- richiesta WhatsApp ---------- */
-let reqType = "compra";
-segInit("reqType","t", t=>{ reqType = t; reqUpdate(); });
-function reqUpdate(src){
-  const e = $("reqEuro"), q = $("reqQuote");
-  if(src==="e"){ const v = numIt(e.value); q.value = v>0 ? numItOut(v/quota,1) : ""; }
-  if(src==="q"){ const v = numIt(q.value); e.value = v>0 ? numItOut(v*quota,2) : ""; }
-  const v = numIt(e.value);
-  let h = "Valore quota attuale: " + eurP(quota) + ".";
-  if(reqType==="vendi"){
-    const f = findParticipant($("reqName").value);
-    if(f.status==="ok") h += " " + f.p[0] + " ha " + f.p[1].toLocaleString("it-IT") + " quote (" + eur(f.p[1]*quota) + ").";
-  }
-  if(v>0) h += " Richiesta: " + f1(v/quota) + " quote ≈ " + eur(v) + ".";
-  $("reqHint").textContent = h;
-}
-$("reqEuro").addEventListener("input", ()=>reqUpdate("e"));
-$("reqQuote").addEventListener("input", ()=>reqUpdate("q"));
-$("reqName").addEventListener("input", ()=>reqUpdate());
-$("reqSend").addEventListener("click", ()=>{
-  const name = $("reqName").value.trim();
-  const v = numIt($("reqEuro").value);
-  if(!name || !(v>0)){ $("reqHint").textContent = "Inserisci il tuo nome e un importo (in € o in quote)."; return; }
-  const txt = "Ciao Enzo, sono " + name + ". Vorrei " + (reqType==="compra" ? "COMPRARE" : "VENDERE") +
-    " circa " + f1(v/quota) + " quote del Crypto Index Fund (≈ " + eur(v) + " al valore quota di " + eurP(quota) + "). Fammi sapere, grazie!";
-  window.open("https://wa.me/" + ENZO_WA + "?text=" + encodeURIComponent(txt), "_blank");
-});
-
 /* ---------- card da condividere ---------- */
 const logoImg = new Image();
 logoImg.src = "icon-512.png?v=2";
@@ -1571,9 +1513,8 @@ function fillMeDefaults(){
   if(!me) return;
   if(!pmcName.value) pmcName.value = me.name;
   if(!pmcVal.value && me.pmc) pmcVal.value = numItOut(me.pmc,2);
-  if(!$("reqName").value) $("reqName").value = me.name;
 }
-function renderAll(){ renderHero(); renderComposizione(); renderMe(); renderSoci(); renderAcq(); renderPrev(); reqUpdate(); if(!$("futCand").hidden) renderCand(); }
+function renderAll(){ renderHero(); renderComposizione(); renderMe(); renderSoci(); renderAcq(); renderPrev(); if(!$("futCand").hidden) renderCand(); }
 fillMeDefaults();
 renderAll();
 
