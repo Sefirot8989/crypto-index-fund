@@ -196,26 +196,7 @@
   .cd b{display:block;font-family:var(--mono);font-size:clamp(1.2rem,6vw,1.7rem);color:var(--accent)}
   .cd small{font-size:.62rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 
-  /* movimenti */
-  .tl{position:relative;padding-left:18px}
-  .tl:before{content:"";position:absolute;left:4px;top:6px;bottom:6px;width:2px;background:var(--line)}
-  .tl-item{position:relative;padding:0 0 16px}
-  .tl-item:last-child{padding-bottom:0}
-  .tl-item:before{content:"";position:absolute;left:-18px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--card);border:2px solid var(--accent)}
-  .tl-item .d{font-size:.72rem;color:var(--muted);font-family:var(--mono)}
-  .tl-item ul{list-style:none;margin-top:4px}
-  .tl-item li{font-size:.86rem;line-height:1.55}
-
-  /* menu altro */
-  .menu button{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 4px;border:0;border-top:1px solid var(--line);background:transparent;cursor:pointer;text-align:left}
-  .menu button:first-child{border-top:0}
-  .menu .ic{width:36px;height:36px;border-radius:11px;background:var(--card-2);display:grid;place-items:center;font-size:1.05rem;flex:none}
-  .menu .tx{flex:1}
-  .menu .tx b{display:block;font-size:.92rem;font-weight:600}
-  .menu .tx small{font-size:.74rem;color:var(--muted)}
-  .menu .ar{color:var(--dim)}
   .back{border:0;background:transparent;color:var(--accent);font-weight:600;cursor:pointer;min-height:40px;padding:0;margin-bottom:4px}
-  #shareCanvas{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin:4px 0 12px}
 
   /* sezioni + tab bar */
   .page{display:none;animation:rise .22s ease}
@@ -263,30 +244,6 @@
       <div class="kpis">
         <div class="kpi"><div class="label">Valore quota</div><div class="v pv" id="quotaValue"></div></div>
         <div class="kpi"><div class="label">Quote totali</div><div class="v pv" id="quotaCount"></div></div>
-      </div>
-    </div>
-
-    <div class="card" id="meCard">
-      <h2>Il mio conto <small id="meEdit" hidden><button class="back" id="meChange" style="margin:0;min-height:auto">cambia</button></small></h2>
-      <div id="meSetup">
-        <p class="hint" style="margin-bottom:10px">Scrivi il tuo nome come nella lista soci: da ora vedrai subito la tua posizione. Resta salvato solo su questo telefono.</p>
-        <div class="row2">
-          <label class="field"><span>Nome</span><input class="in" id="meName" placeholder="es. Mario O." autocomplete="off"></label>
-          <label class="field"><span>PMC (facoltativo)</span><input class="in" id="mePmc" inputmode="decimal" placeholder="es. 2,30" autocomplete="off"></label>
-        </div>
-        <div class="hint" id="meMsg" style="margin-bottom:10px"></div>
-        <button class="btn primary" id="meSave">Salva</button>
-      </div>
-      <div id="meView" hidden>
-        <div class="label" id="meLabel"></div>
-        <div class="hero-val pv" id="meValue" style="font-size:clamp(1.7rem,8vw,2.2rem)"></div>
-        <span class="chip" id="meDelta">—</span>
-        <div class="kpis">
-          <div class="kpi"><div class="label">Le mie quote</div><div class="v pv" id="meQuote"></div></div>
-          <div class="kpi"><div class="label">Quota del fondo</div><div class="v pv" id="meShare"></div></div>
-          <div class="kpi" id="mePlBox" hidden><div class="label">Guadagno sul PMC</div><div class="v pv" id="mePl"></div></div>
-          <div class="kpi" id="meInvBox" hidden><div class="label">Investito</div><div class="v pv" id="meInv"></div></div>
-        </div>
       </div>
     </div>
 
@@ -439,47 +396,22 @@
     <p class="hint" id="prevDisc">Le previsioni sono opinioni, non promesse né consigli d'investimento.</p>
   </section>
 
-  <!-- ================= ALTRO ================= -->
-  <section class="page" id="pgAltro">
-    <div id="altroMenu">
-      <div class="page-title">Altro</div>
-      <div class="card menu">
-        <button data-sub="subInd"><span class="ic">📊</span><span class="tx"><b>Indicatori</b><small>Paura/Avidità · countdown halving</small></span><span class="ar">›</span></button>
-        <button data-sub="subCard"><span class="ic">🖼️</span><span class="tx"><b>Card da condividere</b><small>immagine riepilogo per il gruppo</small></span><span class="ar">›</span></button>
-        <button id="a2hsBtn"><span class="ic">📱</span><span class="tx"><b>Salva l'app in Home</b><small>si apre a tutto schermo</small></span><span class="ar">›</span></button>
-      </div>
-      <div class="card hint" id="a2hsInfo" hidden></div>
+  <!-- ================= INDICATORI ================= -->
+  <section class="page" id="pgInd">
+    <div class="page-title">Indicatori</div>
+    <div class="card">
+      <div class="label">Umore del mercato (Fear &amp; Greed)</div>
+      <div class="fng-bar"><div class="fng-dot" id="fngDot" style="left:calc(50% - 2px)"></div></div>
+      <div class="num" id="fngVal">Caricamento…</div>
+      <p class="hint" style="margin-top:6px">0 = paura estrema · 100 = avidità estrema. Aggiornato ogni giorno.</p>
     </div>
-
-    <div class="sub" id="subInd" hidden>
-      <button class="back">‹ Altro</button>
-      <div class="page-title">Indicatori</div>
-      <div class="card">
-        <div class="label">Umore del mercato (Fear &amp; Greed)</div>
-        <div class="fng-bar"><div class="fng-dot" id="fngDot" style="left:calc(50% - 2px)"></div></div>
-        <div class="num" id="fngVal">Caricamento…</div>
-        <p class="hint" style="margin-top:6px">0 = paura estrema · 100 = avidità estrema. Aggiornato ogni giorno.</p>
-      </div>
-      <div class="card">
-        <div class="label">⛏️ Prossimo halving di Bitcoin — aprile 2028</div>
-        <div class="cd">
-          <div><b id="cdD">—</b><small>giorni</small></div>
-          <div><b id="cdH">—</b><small>ore</small></div>
-          <div><b id="cdM">—</b><small>min</small></div>
-          <div><b id="cdS">—</b><small>sec</small></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="sub" id="subCard" hidden>
-      <button class="back">‹ Altro</button>
-      <div class="page-title">Card da condividere</div>
-      <div class="card">
-        <canvas id="shareCanvas" width="1080" height="1350"></canvas>
-        <div class="row2">
-          <button class="btn primary" id="cardShare">Condividi</button>
-          <button class="btn" id="cardSave">Scarica</button>
-        </div>
+    <div class="card">
+      <div class="label">⛏️ Prossimo halving di Bitcoin — aprile 2028</div>
+      <div class="cd">
+        <div><b id="cdD">—</b><small>giorni</small></div>
+        <div><b id="cdH">—</b><small>ore</small></div>
+        <div><b id="cdM">—</b><small>min</small></div>
+        <div><b id="cdS">—</b><small>sec</small></div>
       </div>
     </div>
   </section>
@@ -487,7 +419,7 @@
   <footer>
     Prezzi live da CoinGecko · dati del fondo aggiornati da Enzo<br>
     Fondo condiviso tra amici — non è consulenza finanziaria<br>
-    <span style="opacity:.7">versione 2.16 · 5 dicembre 2026</span>
+    <span style="opacity:.7">versione 2.17 · 5 dicembre 2026</span>
   </footer>
 </div>
 
@@ -497,7 +429,7 @@
     <button data-page="pgChart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Grafico</button>
     <button data-page="pgSoci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.7 3 2.5 3.5 5.2"/></svg>Soci</button>
     <button data-page="pgFuturo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Futuro</button>
-    <button data-page="pgAltro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>Altro</button>
+    <button data-page="pgInd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V14M10 20V8M16 20v-9M22 20H2"/><path d="M20 20V4"/></svg>Indicatori</button>
   </div>
 </nav>
 
@@ -756,18 +688,8 @@ function openPage(id){
   navBtns.forEach(b=>b.classList.toggle("active", b.dataset.page===id));
   window.scrollTo({top:0});
   if(id==="pgChart") loadChart();
-  if(id==="pgAltro") showSub(null);
 }
 navBtns.forEach(b=>b.addEventListener("click", ()=>openPage(b.dataset.page)));
-
-function showSub(id){
-  $("altroMenu").hidden = !!id;
-  document.querySelectorAll(".sub").forEach(s=>s.hidden = s.id!==id);
-  if(id==="subCard") (document.fonts ? document.fonts.ready : Promise.resolve()).then(drawCard);
-  window.scrollTo({top:0});
-}
-document.querySelectorAll("#altroMenu [data-sub]").forEach(b=>b.addEventListener("click", ()=>showSub(b.dataset.sub)));
-document.querySelectorAll(".sub .back").forEach(b=>b.addEventListener("click", ()=>showSub(null)));
 
 function segInit(id, key, cb){
   const box = $(id);
@@ -800,51 +722,6 @@ function renderComposizione(){
     </div>`;
   }).join("");
 }
-
-/* il mio conto */
-let me = store.get("cif-me");
-function renderMe(){
-  const found = me ? findParticipant(me.name) : {status:"empty"};
-  const ok = found.status==="ok";
-  $("meSetup").hidden = ok;
-  $("meView").hidden = !ok;
-  $("meEdit").hidden = !ok;
-  if(!ok) return;
-  const [nome, q] = found.p;
-  const val = q*quota;
-  $("meLabel").textContent = "Posizione di " + nome;
-  $("meValue").textContent = eur(val);
-  $("meQuote").textContent = q.toLocaleString("it-IT");
-  $("meShare").textContent = (q/totalQuotas*100).toLocaleString("it-IT",{maximumFractionDigits:2}) + "%";
-  const c = $("meDelta");
-  if(dayChange==null){ c.className="chip"; c.textContent="oggi —"; }
-  else { const e = val - val/(1+dayChange/100); c.className = "chip "+cls(e); c.textContent = (e>=0?"+":"−") + eur(Math.abs(e)) + " oggi"; }
-  const pmc = me.pmc;
-  $("mePlBox").hidden = $("meInvBox").hidden = !(pmc>0);
-  if(pmc>0){
-    const inv = q*pmc, pl = val-inv;
-    $("meInv").textContent = eur(inv);
-    $("mePl").innerHTML = `<span class="${cls(pl)}">${(pl>=0?"+":"−")+eur(Math.abs(pl))}</span> <span style="font-size:.75rem" class="${cls(pl)}">${pct((val/inv-1)*100,1)}</span>`;
-  }
-  document.querySelectorAll(".p-row").forEach(r=>r.classList.toggle("me", r.dataset.name===nome.toLowerCase()));
-}
-$("meSave").addEventListener("click", ()=>{
-  const f = findParticipant($("meName").value);
-  const msg = $("meMsg");
-  if(f.status==="empty"){ msg.textContent = "Scrivi il tuo nome."; return; }
-  if(f.status==="none"){ msg.textContent = "Nome non trovato: controlla come è scritto nella lista Soci."; return; }
-  if(f.status==="multi"){ msg.textContent = "Più nomi simili: " + f.names.join(" / ") + " — specifica meglio."; return; }
-  const pmc = numIt($("mePmc").value);
-  me = { name:f.p[0], pmc: pmc>0 ? pmc : null };
-  store.set("cif-me", me);
-  msg.textContent = "";
-  renderMe(); fillMeDefaults();
-});
-$("meChange").addEventListener("click", ()=>{
-  $("meName").value = me ? me.name : "";
-  $("mePmc").value = me && me.pmc ? numItOut(me.pmc,2) : "";
-  store.del("cif-me"); me = null; renderMe();
-});
 
 /* ---------- soci ---------- */
 const maxQ = Math.max(...PARTICIPANTS.map(p=>p[1]));
@@ -1385,98 +1262,6 @@ function chartLeave(){ $("tip").hidden = true; drawChart(); }
 ["mouseleave","touchend"].forEach(e=>$("chartWrap").addEventListener(e, chartLeave));
 window.addEventListener("resize", ()=>drawChart());
 
-/* ---------- card da condividere ---------- */
-const logoImg = new Image();
-logoImg.src = "icon-512.png?v=2";
-logoImg.onload = ()=>{ if(!$("subCard").hidden) drawCard(); };
-let cardNoLogo = false;   // true se il logo "sporca" il canvas (pagina aperta da file)
-function drawCard(){
-  const c = $("shareCanvas"), x = c.getContext("2d"), W = 1080, H = 1350;
-  x.fillStyle = "#0b0e14"; x.fillRect(0,0,W,H);
-  const g = x.createRadialGradient(W/2,-100,50,W/2,-100,900);
-  g.addColorStop(0,"rgba(61,220,151,.22)"); g.addColorStop(1,"rgba(61,220,151,0)");
-  x.fillStyle = g; x.fillRect(0,0,W,H);
-  const rr = (X,Y,w,h,r)=>{ x.beginPath(); x.roundRect ? x.roundRect(X,Y,w,h,r) : x.rect(X,Y,w,h); };
-  /* logo */
-  if(!cardNoLogo && logoImg.complete && logoImg.naturalWidth){
-    x.save(); rr(80,80,96,96,24); x.clip(); x.drawImage(logoImg,80,80,96,96); x.restore();
-  }else{
-    rr(80,80,96,96,24); x.fillStyle = "#f7931a"; x.fill();
-    x.fillStyle = "#0b0e14"; x.font = "800 34px Inter, sans-serif"; x.textAlign = "center"; x.fillText("CIF",128,140);
-  }
-  x.textAlign = "left"; x.fillStyle = "#e8ecf3"; x.font = "700 44px Inter, sans-serif"; x.fillText("Crypto Index Fund",204,128);
-  const oggi = new Date().toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"});
-  x.fillStyle = "#8a93a6"; x.font = "400 30px Inter, sans-serif"; x.fillText(oggi,204,170);
-  /* valore */
-  x.fillStyle = "#8a93a6"; x.font = "600 28px Inter, sans-serif"; x.fillText("VALORE DEL FONDO",80,300);
-  x.fillStyle = "#e8ecf3"; x.font = "700 118px 'JetBrains Mono', monospace"; x.fillText(eur(total),72,420);
-  if(dayChange!=null){
-    const up = dayChange>=0, t = (up?"▲ ":"▼ ") + pct(dayChange,2) + " oggi";
-    x.font = "600 36px 'JetBrains Mono', monospace"; const w = x.measureText(t).width + 48;
-    rr(80,460,w,64,32); x.fillStyle = up ? "rgba(61,220,151,.15)" : "rgba(255,92,122,.15)"; x.fill();
-    x.fillStyle = up ? "#3ddc97" : "#ff5c7a"; x.fillText(t,104,504);
-  }
-  /* kpi */
-  const kpi = (X,label,val)=>{ rr(X,580,440,170,28); x.fillStyle = "#11151d"; x.fill();
-    x.fillStyle = "#8a93a6"; x.font = "600 26px Inter, sans-serif"; x.fillText(label,X+36,640);
-    x.fillStyle = "#e8ecf3"; x.font = "700 58px 'JetBrains Mono', monospace"; x.fillText(val,X+36,715); };
-  kpi(80,"VALORE QUOTA",eurP(quota));
-  kpi(560,"SOCI",String(PARTICIPANTS.length));
-  /* composizione */
-  x.fillStyle = "#8a93a6"; x.font = "600 28px Inter, sans-serif"; x.fillText("COMPOSIZIONE",80,840);
-  let bx = 80; const bw = 920;
-  ASSETS.forEach(a=>{ const w = a.value/total*bw; rr(bx,870,Math.max(w-6,4),30,8); x.fillStyle = a.color; x.fill(); bx += w; });
-  ASSETS.forEach((a,i)=>{
-    const col = i%2, row = Math.floor(i/2), X = 80 + col*470, Y = 980 + row*110;
-    x.beginPath(); x.arc(X+22,Y-12,22,0,Math.PI*2); x.fillStyle = a.color; x.fill();
-    x.fillStyle = "#e8ecf3"; x.font = "600 38px Inter, sans-serif"; x.fillText(a.sym,X+60,Y);
-    x.fillStyle = "#8a93a6"; x.font = "500 34px 'JetBrains Mono', monospace";
-    x.textAlign = "right"; x.fillText((a.value/total*100).toFixed(1).replace(".",",")+"%",X+400,Y); x.textAlign = "left";
-    if(typeof a.ch24==="number"){ x.fillStyle = a.ch24>=0 ? "#3ddc97" : "#ff5c7a"; x.font = "500 28px 'JetBrains Mono', monospace"; x.fillText(pct(a.ch24,1),X+60,Y+40); }
-  });
-  x.fillStyle = "#5d6678"; x.font = "400 26px Inter, sans-serif";
-  x.fillText("sefirot8989.github.io/crypto-index-fund",80,1290);
-}
-function cardBlob(){
-  return new Promise(res=>{
-    try{ $("shareCanvas").toBlob(res,"image/png"); }
-    catch(e){ cardNoLogo = true; drawCard(); $("shareCanvas").toBlob(res,"image/png"); }
-  });
-}
-$("cardSave").addEventListener("click", async ()=>{
-  drawCard();
-  const b = await cardBlob(), u = URL.createObjectURL(b), a = document.createElement("a");
-  a.href = u; a.download = "crypto-index-fund.png"; document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(()=>URL.revokeObjectURL(u), 4000);
-});
-$("cardShare").addEventListener("click", async ()=>{
-  drawCard();
-  const b = await cardBlob();
-  const file = new File([b], "crypto-index-fund.png", {type:"image/png"});
-  if(navigator.canShare && navigator.canShare({files:[file]})){
-    try{ await navigator.share({files:[file], title:"Crypto Index Fund"}); }catch(e){}
-  } else $("cardSave").click();
-});
-
-/* ---------- PWA: salva in home ---------- */
-(function(){
-  const btn = $("a2hsBtn"), info = $("a2hsInfo");
-  const standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone;
-  if(standalone){ btn.style.display = "none"; return; }
-  let deferred = null;
-  addEventListener("beforeinstallprompt", e=>{ e.preventDefault(); deferred = e; });
-  addEventListener("appinstalled", ()=>{ btn.style.display = "none"; info.hidden = true; });
-  btn.addEventListener("click", async ()=>{
-    if(deferred){ deferred.prompt(); const r = await deferred.userChoice; if(r.outcome==="accepted") btn.style.display = "none"; deferred = null; return; }
-    const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-    info.textContent = location.protocol==="file:"
-      ? "Da file scaricato non si può installare: apri il link online sefirot8989.github.io/crypto-index-fund."
-      : isIOS ? "Su iPhone: tocca Condividi (quadrato con freccia ⬆️) e poi \"Aggiungi alla schermata Home\"."
-      : "Apri il menu del browser (⋮) e scegli \"Aggiungi a schermata Home\" o \"Installa app\".";
-    info.hidden = !info.hidden;
-  });
-})();
-
 /* ---------- countdown halving ---------- */
 (function(){
   const T = new Date("2028-04-15T00:00:00").getTime();
@@ -1515,13 +1300,7 @@ $("cardShare").addEventListener("click", async ()=>{
 })();
 
 /* ---------- render iniziale ---------- */
-function fillMeDefaults(){
-  if(!me) return;
-  if(!pmcName.value) pmcName.value = me.name;
-  if(!pmcVal.value && me.pmc) pmcVal.value = numItOut(me.pmc,2);
-}
-function renderAll(){ renderHero(); renderComposizione(); renderMe(); renderSoci(); renderAcq(); renderPrev(); if(!$("futCand").hidden) renderCand(); }
-fillMeDefaults();
+function renderAll(){ renderHero(); renderComposizione(); renderSoci(); renderAcq(); renderPrev(); if(!$("futCand").hidden) renderCand(); }
 renderAll();
 
 /* ---------- prezzi live + fear&greed ---------- */
