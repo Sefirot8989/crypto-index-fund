@@ -419,7 +419,7 @@
   <footer>
     Prezzi live da CoinGecko · dati del fondo aggiornati da Enzo<br>
     Fondo condiviso tra amici — non è consulenza finanziaria<br>
-    <span style="opacity:.7">versione 2.17 · 5 dicembre 2026</span>
+    <span style="opacity:.7">versione 2.18 · 5 dicembre 2026</span>
   </footer>
 </div>
 
@@ -475,6 +475,36 @@ const PARTICIPANTS = [
   ["Marco M.", 1],
   ["Graziano M.", 1],
 ];
+
+/* PMC (prezzo medio di carico) per socio in €/quota — calcolato il 5/12/2026 */
+const PMC = {
+  "Vincenzo M.": 1.3338,
+  "Christian F.": 9.7527,
+  "Ivan S.": 26.4817,
+  "Arturo M.": 11.0,
+  "Domenico G.": 11.3285,
+  "Carmela C.": 2.3841,
+  "Francesco P.": 3.0,
+  "Luigi P.": 24.2857,
+  "Mario O.": 809.5238,
+  "Mirko A.": 175.0,
+  "Alessandro P.": 162.5,
+  "Andrea C.": 141.6667,
+  "Luigi D.": 300.0,
+  "Marco P.": 300.0,
+  "Matteo C.": 475.0,
+  "Francesco I.": 257.1429,
+  "Stefano E.": 480.0,
+  "Isabella C.": 450.0,
+  "Luca M.": 170.0,
+  "Angelo T.": 550.0,
+  "Vincenzo A.": 900.0,
+  "Valerio L.": 156.0,
+  "Angelo D.": 137.0,
+  "Davide P.": 1000.0,
+  "Marco M.": 177.0,
+  "Graziano M.": 3000.0,
+};
 
 /* storico movimenti (sezione tolta dall'app il 4/12/2026, dati conservati qui): il più recente in alto */
 const MOVIMENTI = [
@@ -724,11 +754,12 @@ function renderComposizione(){
 }
 
 /* ---------- soci ---------- */
+const pmcTxt = v => v.toLocaleString("it-IT",{minimumFractionDigits:v<10?3:(v<100?2:0),maximumFractionDigits:v<10?3:(v<100?2:0)}) + " €";
 const maxQ = Math.max(...PARTICIPANTS.map(p=>p[1]));
 $("participants").innerHTML = PARTICIPANTS.map(([name,q],i)=>`
   <div class="p-row" data-name="${name.toLowerCase()}" data-q="${q}">
     <span class="rk">${i+1}</span>
-    <div><div class="name">${name}</div><div class="quote pv">${q.toLocaleString("it-IT")} ${q===1?"quota":"quote"}</div></div>
+    <div><div class="name">${name}</div><div class="quote pv">${q.toLocaleString("it-IT")} ${q===1?"quota":"quote"}${PMC[name]!=null ? " · PMC " + pmcTxt(PMC[name]) : ""}</div></div>
     <div><div class="euro pv"></div><div class="sh pv">${(q/totalQuotas*100).toLocaleString("it-IT",{maximumFractionDigits:1})}%</div></div>
     <div class="bar"><b style="width:${Math.max(1.5,q/maxQ*100)}%"></b></div>
   </div>`).join("");
